@@ -45,6 +45,4 @@ Element med minsta kardinalitet 1 SKA alltid finnas, oavsett markering.
 
 - **API:** Interaktioner, sökparametrar, svarets uppbyggnad och felhantering beskrivs i en senare version.
 - **Åtkomst och spärr:** Information för spärrkontroll och personuppgiftsansvar enligt sammanhållen vård- och omsorgsdokumentation ingår inte. Frågan hanteras gemensamt inom samverkansinfrastrukturen.
-- **Hälsoärende:** Koppling till hälsoärende ingår inte.
-- **Status:** Hur status på CareTeam ska användas är inte fastställt. Giltighetstiden uttrycks med period.
 - **Basprofiler:** Profilerna bygger direkt på FHIR R5 i väntan på nationella basprofiler från HL7 Sverige.
