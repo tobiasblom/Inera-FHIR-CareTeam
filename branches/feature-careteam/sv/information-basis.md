@@ -10,11 +10,14 @@ De fullständiga begrepps- och informationsmodellerna återges inte i denna IG. 
 
 | | | |
 | :--- | :--- | :--- |
+| **[Informationsspecifikation för fasta kontakter](https://inera.atlassian.net/wiki/spaces/KINT/pages/6147702867/Informationsspecifikation+f+r+fasta+kontakter)** | 1.0, 2026-12-10 | Specifikation av informationsmängden fasta kontakter. |
 | **Fasta kontakter – Begrepps- och informationsmodell** | 1.1, 2025-12-04 | Begreppsmodell, definitioner samt informationsmodell med klasser, attribut, datatyper, identifierare och kodverk. |
 | **Fasta kontakter – Sammanfattande dokument för informatikarbetet i projekt Sammanhållen planering** | 1.1, 2025-12-04 | Bakgrund, beskrivning av olika typer av fasta kontakter, informationsbehov, kartläggning av regional förmåga och övergripande teknisk inriktning. |
 | **Tjänstekontraktsbeskrivning GetCareManagers**(riv:coreprocess:residentparticipation:residentparticipation) | 1.0 | Tjänstekontrakt för att hämta en patients fasta kontakter enligt RIV-TA, med meddelandemodell och fältregler. |
 
 ### Källor
+
+Informationsspecifikationen finns publicerad på Ineras Confluence: [Informationsspecifikation för fasta kontakter](https://inera.atlassian.net/wiki/spaces/KINT/pages/6147702867/Informationsspecifikation+f+r+fasta+kontakter).
 
 Informationsmodellen och det sammanfattande dokumentet finns publicerade på Ineras samarbetsyta för [Fasta kontakter](https://inera.atlassian.net/wiki/spaces/SP1177/pages/5323817048/Fasta+kontakter).
 

@@ -28,6 +28,7 @@
 
 
     <script type="text/javascript" src="fhir-table-scripts.js"> </script>
+    <script type="text/javascript" src="fhir-publisher-scripts.js"> </script>
     <script type="text/javascript" src="assets/js/direction-management.js"> </script>
 
     <!-- HTML5 shim and Respond.js IE8 support of HTML5 elements and media queries -->
@@ -43,7 +44,7 @@
     <link rel="fhir-logo" href="assets/ico/icon-fhir-57.png"/>
     <link rel="shortcut icon" href="assets/ico/favicon.png"/>
   </head>
-  <body onload="document.body.style.opacity='1'">
+  <body>
 
 	  <script type="text/javascript" src="assets/js/prism.js"></script>
 	  <script type="text/javascript" src="assets/js/prism-fhirpath.js"></script>
@@ -216,7 +217,7 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
   <tbody>
     <tr>
       <td>OK</td>
-      <td>Motsvarighet finns, eller elementet utgår ur tjänstekontraktet.</td>
+      <td>Motsvarighet finns.</td>
     </tr>
     <tr>
       <td>Avvikelse</td>
@@ -366,7 +367,7 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
       <td> </td>
     </tr>
     <tr>
-      <td><code class="language-plaintext highlighter-rouge">careManager.externalNotes</code></td>
+      <td><code class="language-plaintext highlighter-rouge">careManager.note</code></td>
       <td>0..1</td>
       <td><code class="language-plaintext highlighter-rouge">CareTeam.note</code></td>
       <td>0..*</td>
@@ -374,20 +375,12 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
       <td>Kommentar som får visas för invånaren.</td>
     </tr>
     <tr>
-      <td><code class="language-plaintext highlighter-rouge">careManager.internalNotes</code></td>
-      <td>–</td>
-      <td>–</td>
-      <td>–</td>
-      <td>OK</td>
-      <td>Utgår ur tjänstekontraktet. Interna kommentarer förmedlas inte.</td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">careManager.contact</code></td>
+      <td><code class="language-plaintext highlighter-rouge">careManager.telecom</code></td>
       <td>0..*</td>
       <td><code class="language-plaintext highlighter-rouge">CareTeam.telecom</code></td>
       <td>0..*</td>
       <td>OK</td>
-      <td>Kontaktvägar. Adress hör till organisationen, se avsnittet Kontaktväg.</td>
+      <td>Kontaktvägar. Se avsnittet Kontaktväg.</td>
     </tr>
     <tr>
       <td><code class="language-plaintext highlighter-rouge">careManager.careTeam</code></td>
@@ -439,12 +432,12 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
       <td>Sträng i tjänstekontraktet, <code class="language-plaintext highlighter-rouge">HumanName</code> i FHIR.</td>
     </tr>
     <tr>
-      <td>Befattning på <code class="language-plaintext highlighter-rouge">careManager</code></td>
+      <td><code class="language-plaintext highlighter-rouge">careManager.qualification</code></td>
       <td>0..1</td>
       <td><code class="language-plaintext highlighter-rouge">PractitionerRole.code</code></td>
       <td>0..*</td>
       <td>OK</td>
-      <td>Befattning enligt KV Befattning (<code class="language-plaintext highlighter-rouge">urn:oid:1.2.752.129.2.2.1.4</code>). Befattningen har flyttats i tjänstekontraktet från medarbetaren till rollen, i linje med HSA.</td>
+      <td>Befattning enligt KV Befattning (<code class="language-plaintext highlighter-rouge">urn:oid:1.2.752.129.2.2.1.4</code>). Mappas till <code class="language-plaintext highlighter-rouge">PractitionerRole.code</code>, inte till <code class="language-plaintext highlighter-rouge">Practitioner.qualification</code>. Befattningen har flyttats i tjänstekontraktet från medarbetaren till rollen, i linje med HSA.</td>
     </tr>
   </tbody>
 </table>
@@ -506,12 +499,12 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
       <td> </td>
     </tr>
     <tr>
-      <td><code class="language-plaintext highlighter-rouge">*.contact</code></td>
+      <td><code class="language-plaintext highlighter-rouge">*.telecom</code></td>
       <td>0..*</td>
-      <td><code class="language-plaintext highlighter-rouge">Organization.contact</code></td>
+      <td><code class="language-plaintext highlighter-rouge">Organization.contact.telecom</code></td>
       <td>0..*</td>
       <td>OK</td>
-      <td><code class="language-plaintext highlighter-rouge">ExtendedContactDetail</code> rymmer både kontaktvägar och adress.</td>
+      <td>Kontaktvägar. <code class="language-plaintext highlighter-rouge">ExtendedContactDetail</code> rymmer även adress, men adress saknar motsvarighet i tjänstekontraktet.</td>
     </tr>
   </tbody>
 </table>
@@ -547,7 +540,7 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
       <td>Frivillig i profilen enligt designbeslut.</td>
     </tr>
     <tr>
-      <td><code class="language-plaintext highlighter-rouge">careTeam.externalNotes</code></td>
+      <td><code class="language-plaintext highlighter-rouge">careTeam.note</code></td>
       <td>0..1</td>
       <td><code class="language-plaintext highlighter-rouge">CareTeam.note</code></td>
       <td>0..*</td>
@@ -555,15 +548,7 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
       <td>Kommentar som får visas för invånaren.</td>
     </tr>
     <tr>
-      <td><code class="language-plaintext highlighter-rouge">careTeam.internalNotes</code></td>
-      <td>–</td>
-      <td>–</td>
-      <td>–</td>
-      <td>OK</td>
-      <td>Utgår ur tjänstekontraktet. Interna kommentarer förmedlas inte.</td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">careTeam.contact</code></td>
+      <td><code class="language-plaintext highlighter-rouge">careTeam.telecom</code></td>
       <td>0..*</td>
       <td><code class="language-plaintext highlighter-rouge">CareTeam.telecom</code></td>
       <td>0..*</td>
@@ -575,7 +560,7 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
 
 <h3 id="kontaktväg">Kontaktväg</h3>
 
-<p>Kontaktvägar kan anges för den fasta kontakten, teamet och organisationerna. Adress hör bara till organisationerna.</p>
+<p>Kontaktvägar (<code class="language-plaintext highlighter-rouge">telecom</code>) kan anges för den fasta kontakten, teamet och organisationerna. Tjänstekontraktet innehåller inte adress.</p>
 
 <table>
   <thead>
@@ -590,7 +575,7 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
   </thead>
   <tbody>
     <tr>
-      <td><code class="language-plaintext highlighter-rouge">contact.telecom</code></td>
+      <td><code class="language-plaintext highlighter-rouge">telecom</code></td>
       <td>0..*</td>
       <td><code class="language-plaintext highlighter-rouge">CareTeam.telecom</code> eller <code class="language-plaintext highlighter-rouge">Organization.contact.telecom</code></td>
       <td>0..*</td>
@@ -599,15 +584,15 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
     </tr>
     <tr>
       <td><code class="language-plaintext highlighter-rouge">telecom.system</code></td>
-      <td>1..1</td>
+      <td>0..1</td>
       <td><code class="language-plaintext highlighter-rouge">ContactPoint.system</code></td>
       <td>0..1</td>
-      <td>OK</td>
-      <td>Samma värden: phone, fax, email, pager, url, sms, other.</td>
+      <td>Avvikelse</td>
+      <td><code class="language-plaintext highlighter-rouge">CVType</code> i tjänstekontraktet, där <code class="language-plaintext highlighter-rouge">code</code> motsvarar <code class="language-plaintext highlighter-rouge">ContactPoint.system</code>. Samma värden: phone, fax, email, pager, url, sms, other. FHIR kräver <code class="language-plaintext highlighter-rouge">system</code> när <code class="language-plaintext highlighter-rouge">value</code> finns (invariant <code class="language-plaintext highlighter-rouge">cpt-2</code>), vilket tjänstekontraktet inte gör.</td>
     </tr>
     <tr>
       <td><code class="language-plaintext highlighter-rouge">telecom.value</code></td>
-      <td>0..1</td>
+      <td>1..1</td>
       <td><code class="language-plaintext highlighter-rouge">ContactPoint.value</code></td>
       <td>0..1</td>
       <td>OK</td>
@@ -621,60 +606,12 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
       <td>OK</td>
       <td>Kontakttider uttrycks med extensionen <a href="StructureDefinition-contact-point-availability.html">Tillgänglighet för kontaktväg</a>. Se avsnittet Tillgänglighet.</td>
     </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">*.contact.address</code></td>
-      <td>0..1</td>
-      <td><code class="language-plaintext highlighter-rouge">Organization.contact.address</code></td>
-      <td>0..1</td>
-      <td>OK</td>
-      <td>Adress utgår för fast kontakt och team i tjänstekontraktet.</td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">address.type</code></td>
-      <td>0..1</td>
-      <td><code class="language-plaintext highlighter-rouge">Organization.contact.address.type</code></td>
-      <td>0..1</td>
-      <td>OK</td>
-      <td>postal, physical, both.</td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">address.line</code></td>
-      <td>0..*</td>
-      <td><code class="language-plaintext highlighter-rouge">Organization.contact.address.line</code></td>
-      <td>0..*</td>
-      <td>OK</td>
-      <td> </td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">address.city</code></td>
-      <td>0..1</td>
-      <td><code class="language-plaintext highlighter-rouge">Organization.contact.address.city</code></td>
-      <td>0..1</td>
-      <td>OK</td>
-      <td> </td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">address.postalCode</code></td>
-      <td>0..1</td>
-      <td><code class="language-plaintext highlighter-rouge">Organization.contact.address.postalCode</code></td>
-      <td>0..1</td>
-      <td>OK</td>
-      <td> </td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">address.period</code></td>
-      <td>–</td>
-      <td>–</td>
-      <td>–</td>
-      <td>OK</td>
-      <td>Utgår ur tjänstekontraktet. Adressen har ingen kontakttid.</td>
-    </tr>
   </tbody>
 </table>
 
 <h3 id="tillgänglighet">Tillgänglighet</h3>
 
-<p><code class="language-plaintext highlighter-rouge">HoursOfServiceType</code> i tjänstekontraktet motsvaras av <code class="language-plaintext highlighter-rouge">Availability</code> i extensionen <a href="StructureDefinition-contact-point-availability.html">Tillgänglighet för kontaktväg</a>. Varje förekomst av <code class="language-plaintext highlighter-rouge">hoursOfService</code> blir en <code class="language-plaintext highlighter-rouge">availableTime</code>.</p>
+<p><code class="language-plaintext highlighter-rouge">HoursOfServiceType</code> (<code class="language-plaintext highlighter-rouge">telecom.period</code>) i tjänstekontraktet motsvaras av <code class="language-plaintext highlighter-rouge">Availability</code> i extensionen <a href="StructureDefinition-contact-point-availability.html">Tillgänglighet för kontaktväg</a>. Tjänstekontraktet tillåter en <code class="language-plaintext highlighter-rouge">HoursOfServiceType</code> per kontaktväg, vilket motsvarar en <code class="language-plaintext highlighter-rouge">availableTime</code>.</p>
 
 <table>
   <thead>
@@ -689,15 +626,23 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
   </thead>
   <tbody>
     <tr>
-      <td><code class="language-plaintext highlighter-rouge">hoursOfService.weekDay</code></td>
+      <td><code class="language-plaintext highlighter-rouge">telecom.period</code></td>
+      <td>0..1</td>
+      <td><code class="language-plaintext highlighter-rouge">availableTime</code></td>
       <td>0..*</td>
+      <td>Avvikelse</td>
+      <td>FHIR tillåter flera <code class="language-plaintext highlighter-rouge">availableTime</code> per kontaktväg, till exempel ordinarie tider kombinerade med sommartider. Tjänstekontraktet kan bara uttrycka en.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">period.weekDay</code></td>
+      <td>0..7</td>
       <td><code class="language-plaintext highlighter-rouge">availableTime.daysOfWeek</code></td>
       <td>0..*</td>
       <td>OK</td>
       <td><code class="language-plaintext highlighter-rouge">Monday</code> → <code class="language-plaintext highlighter-rouge">mon</code>, <code class="language-plaintext highlighter-rouge">Tuesday</code> → <code class="language-plaintext highlighter-rouge">tue</code> osv. Saknas veckodag gäller tiderna alla dagar.</td>
     </tr>
     <tr>
-      <td><code class="language-plaintext highlighter-rouge">hoursOfService.time.start</code></td>
+      <td><code class="language-plaintext highlighter-rouge">period.time.start</code></td>
       <td>0..1</td>
       <td><code class="language-plaintext highlighter-rouge">availableTime.availableStartTime</code></td>
       <td>0..1</td>
@@ -705,7 +650,7 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
       <td><code class="language-plaintext highlighter-rouge">080000</code> → <code class="language-plaintext highlighter-rouge">08:00:00</code>. Saknas starttid gäller tillgängligheten från dagens början.</td>
     </tr>
     <tr>
-      <td><code class="language-plaintext highlighter-rouge">hoursOfService.time.end</code></td>
+      <td><code class="language-plaintext highlighter-rouge">period.time.end</code></td>
       <td>0..1</td>
       <td><code class="language-plaintext highlighter-rouge">availableTime.availableEndTime</code></td>
       <td>0..1</td>
@@ -713,20 +658,12 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
       <td>Saknas sluttid gäller tillgängligheten till dagens slut.</td>
     </tr>
     <tr>
-      <td><code class="language-plaintext highlighter-rouge">hoursOfService.datePeriod</code></td>
+      <td><code class="language-plaintext highlighter-rouge">period.datePeriod</code></td>
       <td>0..1</td>
       <td><code class="language-plaintext highlighter-rouge">availableTime.extension[period].valuePeriod</code></td>
       <td>0..1</td>
       <td>OK</td>
       <td>Extensionen <a href="StructureDefinition-available-time-period.html">Period för tillgänglig tid</a>. Datumprecision.</td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">hoursOfService.month</code></td>
-      <td>–</td>
-      <td>–</td>
-      <td>–</td>
-      <td>OK</td>
-      <td>Utgår ur tjänstekontraktet.</td>
     </tr>
   </tbody>
 </table>
@@ -739,6 +676,8 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
   <li>Tider med angiven period har företräde framför tider utan period under den perioden.</li>
   <li>Tider med angivna perioder får inte överlappa varandra.</li>
 </ul>
+
+<p>De två sista reglerna gäller bara när det finns flera <code class="language-plaintext highlighter-rouge">availableTime</code>, vilket inte kan uttryckas i tjänstekontraktet.</p>
 
 <p>Se exemplet <a href="CareTeam-ExampleCareManagerAnnanFastKontakt.html">Fast kontakt med typ i klartext</a> för ordinarie tider kombinerade med sommartider.</p>
 
@@ -865,8 +804,8 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
           IG © 2024+ <a style="color:var(--footer-hyperlink-text-color)" href="https://www.inera.se">Inera AB</a>.  
           Paket inera.fhir.careteam#0.9 baserat på <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R5/">FHIR 5.0.0</a>.
           Genererad 
-  <span title="2026-11-19 08:39:00 +0000">
-    2026-11-19
+  <span title="2026-12-10 14:43:00 +0000">
+    2026-12-10
   </span>
 
           <br/>

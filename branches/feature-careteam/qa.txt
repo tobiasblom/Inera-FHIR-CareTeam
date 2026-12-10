@@ -1,16 +1,16 @@
 IneraFHIRCareTeam : Validation Results
 =========================================
 
-err = 2, warn = 23, info = 36, broken links = 0
-IG Publisher Version: 3.0.4
-Generated Thu Nov 19 08:39:55 UTC 2026. FHIR version 5.0.0 for inera.fhir.careteam#0.9 (canonical = https://fhir.inera.se/ig/careteam)
+err = 2, warn = 23, info = 35, broken links = 0
+IG Publisher Version: 3.0.11
+Generated Thu Dec 10 14:44:13 UTC 2026. FHIR version 5.0.0 for inera.fhir.careteam#0.9 (canonical = https://fhir.inera.se/ig/careteam)
  Build Errors : 0 / 0 / 0
  /home/runner/work/Inera-FHIR-CareTeam/Inera-FHIR-CareTeam/fsh-generated/resources/CareTeam-ExampleCareManager : 0 / 0 / 1
  /home/runner/work/Inera-FHIR-CareTeam/Inera-FHIR-CareTeam/fsh-generated/resources/CareTeam-ExampleCareManagerAnnanFastKontakt : 0 / 0 / 1
  /home/runner/work/Inera-FHIR-CareTeam/Inera-FHIR-CareTeam/fsh-generated/resources/CareTeam-ExampleManagingTeam : 0 / 0 / 1
  /home/runner/work/Inera-FHIR-CareTeam/Inera-FHIR-CareTeam/fsh-generated/resources/CodeSystem-typ-av-careteam-cs : 0 / 3 / 3
  /home/runner/work/Inera-FHIR-CareTeam/Inera-FHIR-CareTeam/fsh-generated/resources/CodeSystem-typ-av-fast-kontakt-cs : 0 / 2 / 3
- /home/runner/work/Inera-FHIR-CareTeam/Inera-FHIR-CareTeam/fsh-generated/resources/ImplementationGuide-inera.fhir.careteam : 2 / 2 / 19
+ /home/runner/work/Inera-FHIR-CareTeam/Inera-FHIR-CareTeam/fsh-generated/resources/ImplementationGuide-inera.fhir.careteam : 2 / 2 / 18
  /home/runner/work/Inera-FHIR-CareTeam/Inera-FHIR-CareTeam/fsh-generated/resources/Organization-ExampleOrganization : 0 / 1 / 1
  /home/runner/work/Inera-FHIR-CareTeam/Inera-FHIR-CareTeam/fsh-generated/resources/Patient-ExamplePatient : 0 / 1 / 1
  /home/runner/work/Inera-FHIR-CareTeam/Inera-FHIR-CareTeam/fsh-generated/resources/Practitioner-ExamplePractitioner : 0 / 1 / 1
@@ -71,8 +71,7 @@ INFORMATION: ImplementationGuide/inera.fhir.careteam: ImplementationGuide.defini
 INFORMATION: ImplementationGuide/inera.fhir.careteam: ImplementationGuide.definition.parameter[18].code: Referens till experimentell CodeSystem http://hl7.org/fhir/guide-parameter-code|5.0.0
 INFORMATION: ImplementationGuide/inera.fhir.careteam: ImplementationGuide.definition.parameter[19].code: Referens till experimentell CodeSystem http://hl7.org/fhir/guide-parameter-code|5.0.0
 INFORMATION: ImplementationGuide/inera.fhir.careteam: ImplementationGuide.definition.parameter[20].code: Referens till experimentell CodeSystem http://hl7.org/fhir/guide-parameter-code|5.0.0
-INFORMATION: ImplementationGuide/inera.fhir.careteam: ImplementationGuide.definition.parameter[21].code: Referens till experimentell CodeSystem http://hl7.org/fhir/guide-parameter-code|5.0.0
-INFORMATION: ImplementationGuide/inera.fhir.careteam: ImplementationGuide.definition.parameter[27].code: Referens till experimentell CodeSystem http://hl7.org/fhir/guide-parameter-code|5.0.0
+INFORMATION: ImplementationGuide/inera.fhir.careteam: ImplementationGuide.definition.parameter[28].code: Referens till experimentell CodeSystem http://hl7.org/fhir/guide-parameter-code|5.0.0
 INFORMATION: Resource: The resource ImplementationGuide/inera.fhir.careteam could usefully have an OID assigned (OIDs are easy to assign - see https://build.fhir.org/ig/FHIR/ig-guidance/oids.html)
 
 

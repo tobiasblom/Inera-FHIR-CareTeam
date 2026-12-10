@@ -14,7 +14,7 @@
   "name" : "IneraFHIRCareTeam",
   "title" : "Inera FHIR CareTeam",
   "status" : "draft",
-  "date" : "2026-11-19T08:39:18+00:00",
+  "date" : "2026-12-10T14:43:26+00:00",
   "publisher" : "Inera AB",
   "contact" : [{
     "name" : "Inera AB",
@@ -51,12 +51,12 @@
     }],
     "uri" : "http://hl7.org/fhir/extensions/ImplementationGuide/hl7.fhir.uv.extensions",
     "packageId" : "hl7.fhir.uv.extensions.r5",
-    "version" : "5.4.0"
+    "version" : "5.4.1"
   }],
   "definition" : {
     "extension" : [{
       "url" : "http://hl7.org/fhir/tools/StructureDefinition/ig-internal-dependency",
-      "valueCode" : "hl7.fhir.uv.tools.r5#1.3.0"
+      "valueCode" : "hl7.fhir.uv.tools.r5#1.3.1"
     }],
     "resource" : [{
       "extension" : [{
@@ -563,13 +563,6 @@
         "system" : "http://hl7.org/fhir/guide-parameter-code",
         "code" : "path-pages"
       },
-      "value" : "template/config"
-    },
-    {
-      "code" : {
-        "system" : "http://hl7.org/fhir/guide-parameter-code",
-        "code" : "path-pages"
-      },
       "value" : "input/assets"
     },
     {
@@ -592,6 +585,20 @@
         "code" : "path-liquid-template"
       },
       "value" : "input/liquid"
+    },
+    {
+      "code" : {
+        "system" : "http://hl7.org/fhir/tools/CodeSystem/ig-parameters",
+        "code" : "path-image-source"
+      },
+      "value" : "input/images-source"
+    },
+    {
+      "code" : {
+        "system" : "http://hl7.org/fhir/tools/CodeSystem/ig-parameters",
+        "code" : "path-image-source"
+      },
+      "value" : "template/images-source"
     },
     {
       "code" : {

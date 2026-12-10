@@ -47,9 +47,9 @@ För sammanhang, läsanvisning och avgränsningar, se [Inledning](introduction.m
 
 Implementationsguiden använder följande kodverk:
 
-* **Typ av fast kontakt**, som förvaltas av Inera och finns i [Ineras terminologitjänst](https://www.inera.se/tjanster/alla-tjanster-a-o/terminologitjanst-for-nationell-e-halsa/).
+* **Kv typ av fast kontakt** (OID 1.2.752.129.5.1.69), som förvaltas av Inera och finns i [Ineras terminologitjänst](https://www.inera.se/tjanster/alla-tjanster-a-o/terminologitjanst-for-nationell-e-halsa/).
 * **Typ av CareTeam**, som definieras i denna implementationsguide och skiljer en fast kontakt från ett team.
-* **KV Befattning** (OID 1.2.752.129.2.2.1.4), som förvaltas inom HSA.
+* **Kv Befattning** (OID 1.2.752.129.2.2.1.4), som förvaltas inom HSA.
 
 Övriga kodverk kommer från FHIR-standarden.
 

@@ -73,7 +73,7 @@ Andra representationer av profilen: [CSV](../StructureDefinition-riv-care-manage
   "name" : "RIVCareManager",
   "title" : "Fast kontakt",
   "status" : "draft",
-  "date" : "2026-11-19T08:39:18+00:00",
+  "date" : "2026-12-10T14:43:26+00:00",
   "publisher" : "Inera AB",
   "contact" : [{
     "name" : "Inera AB",

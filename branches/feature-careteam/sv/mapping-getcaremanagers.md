@@ -12,7 +12,7 @@ Varje tabell visar ett element i tjänstekontraktet, dess motsvarighet i FHIR oc
 
 | | |
 | :--- | :--- |
-| OK | Motsvarighet finns, eller elementet utgår ur tjänstekontraktet. |
+| OK | Motsvarighet finns. |
 | Avvikelse | Motsvarighet finns men avviker, till exempel i struktur eller kardinalitet. |
 | Avgränsning | Hanteras inte i denna version. Se avsnittet Avgränsningar nedan. |
 
@@ -48,9 +48,8 @@ Sökvägar i tjänstekontraktet anges relativt svarets eller begärans rot. `*` 
 | `careManager.period` | 0..1 | `CareTeam.period` | 0..1 | OK |   |
 | `careManager.period.start` | – | `CareTeam.period.start` | 0..1 | OK | Startdatum finns inte alltid i källsystemen. |
 | `careManager.period.end` | – | `CareTeam.period.end` | 0..1 | OK |   |
-| `careManager.externalNotes` | 0..1 | `CareTeam.note` | 0..* | OK | Kommentar som får visas för invånaren. |
-| `careManager.internalNotes` | – | – | – | OK | Utgår ur tjänstekontraktet. Interna kommentarer förmedlas inte. |
-| `careManager.contact` | 0..* | `CareTeam.telecom` | 0..* | OK | Kontaktvägar. Adress hör till organisationen, se avsnittet Kontaktväg. |
+| `careManager.note` | 0..1 | `CareTeam.note` | 0..* | OK | Kommentar som får visas för invånaren. |
+| `careManager.telecom` | 0..* | `CareTeam.telecom` | 0..* | OK | Kontaktvägar. Se avsnittet Kontaktväg. |
 | `careManager.careTeam` | 0..1 | `CareTeam.participant.extension[contactViaTeam]` | 0..1 | OK | Referens till ett[Team](StructureDefinition-riv-managing-team-careteam.md)som den fasta kontakten nås via. Används när kontaktvägen inte kan anges direkt på den fasta kontakten. |
 
 ### Svar – medarbetare
@@ -60,7 +59,7 @@ Sökvägar i tjänstekontraktet anges relativt svarets eller begärans rot. `*` 
 | `careManager.practitioner` | 1..1 | `CareTeam.participant.member`→`PractitionerRole.practitioner` | 1..1 | OK |   |
 | `practitioner.id` | 1..1 | `Practitioner.identifier` | 0..* | OK | HSA-id (`urn:oid:1.2.752.129.2.1.4.1`) i första hand, annars personnummer. Producenten ansvarar för hantering av skyddade personuppgifter. |
 | `practitioner.name` | 0..1 | `Practitioner.name.text` | 0..* | OK | Sträng i tjänstekontraktet,`HumanName`i FHIR. |
-| Befattning på`careManager` | 0..1 | `PractitionerRole.code` | 0..* | OK | Befattning enligt KV Befattning (`urn:oid:1.2.752.129.2.2.1.4`). Befattningen har flyttats i tjänstekontraktet från medarbetaren till rollen, i linje med HSA. |
+| `careManager.qualification` | 0..1 | `PractitionerRole.code` | 0..* | OK | Befattning enligt KV Befattning (`urn:oid:1.2.752.129.2.2.1.4`). Mappas till`PractitionerRole.code`, inte till`Practitioner.qualification`. Befattningen har flyttats i tjänstekontraktet från medarbetaren till rollen, i linje med HSA. |
 
 ### Svar – organisation
 
@@ -73,7 +72,7 @@ Sökvägar i tjänstekontraktet anges relativt svarets eller begärans rot. `*` 
 | `careManager.managingCareGiver` | 1..1 | Via`Organization.partOf` | – | OK | Vård- eller omsorgsgivare. Refereras direkt när ingen underliggande enhet finns. |
 | `*.hsaId` | 1..1 | `Organization.identifier` | 0..* | OK | `system`=`urn:oid:1.2.752.129.2.1.4.1`. |
 | `*.name` | 0..1 | `Organization.name` | 0..1 | OK |   |
-| `*.contact` | 0..* | `Organization.contact` | 0..* | OK | `ExtendedContactDetail`rymmer både kontaktvägar och adress. |
+| `*.telecom` | 0..* | `Organization.contact.telecom` | 0..* | OK | Kontaktvägar.`ExtendedContactDetail`rymmer även adress, men adress saknar motsvarighet i tjänstekontraktet. |
 
 ### Svar – team
 
@@ -81,38 +80,31 @@ Sökvägar i tjänstekontraktet anges relativt svarets eller begärans rot. `*` 
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | `careTeam.id` | 1..1 | `CareTeam.identifier` | 0..* | Avvikelse | Frivillig i profilen enligt designbeslut. |
 | `careTeam.name` | 1..1 | `CareTeam.name` | 0..1 | Avvikelse | Frivillig i profilen enligt designbeslut. |
-| `careTeam.externalNotes` | 0..1 | `CareTeam.note` | 0..* | OK | Kommentar som får visas för invånaren. |
-| `careTeam.internalNotes` | – | – | – | OK | Utgår ur tjänstekontraktet. Interna kommentarer förmedlas inte. |
-| `careTeam.contact` | 0..* | `CareTeam.telecom` | 0..* | OK | Kontaktvägar. |
+| `careTeam.note` | 0..1 | `CareTeam.note` | 0..* | OK | Kommentar som får visas för invånaren. |
+| `careTeam.telecom` | 0..* | `CareTeam.telecom` | 0..* | OK | Kontaktvägar. |
 
 ### Kontaktväg
 
-Kontaktvägar kan anges för den fasta kontakten, teamet och organisationerna. Adress hör bara till organisationerna.
+Kontaktvägar (`telecom`) kan anges för den fasta kontakten, teamet och organisationerna. Tjänstekontraktet innehåller inte adress.
 
 | | | | | | |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| `contact.telecom` | 0..* | `CareTeam.telecom`eller`Organization.contact.telecom` | 0..* | OK |   |
-| `telecom.system` | 1..1 | `ContactPoint.system` | 0..1 | OK | Samma värden: phone, fax, email, pager, url, sms, other. |
-| `telecom.value` | 0..1 | `ContactPoint.value` | 0..1 | OK |   |
+| `telecom` | 0..* | `CareTeam.telecom`eller`Organization.contact.telecom` | 0..* | OK |   |
+| `telecom.system` | 0..1 | `ContactPoint.system` | 0..1 | Avvikelse | `CVType`i tjänstekontraktet, där`code`motsvarar`ContactPoint.system`. Samma värden: phone, fax, email, pager, url, sms, other. FHIR kräver`system`när`value`finns (invariant`cpt-2`), vilket tjänstekontraktet inte gör. |
+| `telecom.value` | 1..1 | `ContactPoint.value` | 0..1 | OK |   |
 | `telecom.period` | 0..1 | `ContactPoint.extension[availability]` | 0..1 | OK | Kontakttider uttrycks med extensionen[Tillgänglighet för kontaktväg](StructureDefinition-contact-point-availability.md). Se avsnittet Tillgänglighet. |
-| `*.contact.address` | 0..1 | `Organization.contact.address` | 0..1 | OK | Adress utgår för fast kontakt och team i tjänstekontraktet. |
-| `address.type` | 0..1 | `Organization.contact.address.type` | 0..1 | OK | postal, physical, both. |
-| `address.line` | 0..* | `Organization.contact.address.line` | 0..* | OK |   |
-| `address.city` | 0..1 | `Organization.contact.address.city` | 0..1 | OK |   |
-| `address.postalCode` | 0..1 | `Organization.contact.address.postalCode` | 0..1 | OK |   |
-| `address.period` | – | – | – | OK | Utgår ur tjänstekontraktet. Adressen har ingen kontakttid. |
 
 ### Tillgänglighet
 
-`HoursOfServiceType` i tjänstekontraktet motsvaras av `Availability` i extensionen [Tillgänglighet för kontaktväg](StructureDefinition-contact-point-availability.md). Varje förekomst av `hoursOfService` blir en `availableTime`.
+`HoursOfServiceType` (`telecom.period`) i tjänstekontraktet motsvaras av `Availability` i extensionen [Tillgänglighet för kontaktväg](StructureDefinition-contact-point-availability.md). Tjänstekontraktet tillåter en `HoursOfServiceType` per kontaktväg, vilket motsvarar en `availableTime`.
 
 | | | | | | |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| `hoursOfService.weekDay` | 0..* | `availableTime.daysOfWeek` | 0..* | OK | `Monday`→`mon`,`Tuesday`→`tue`osv. Saknas veckodag gäller tiderna alla dagar. |
-| `hoursOfService.time.start` | 0..1 | `availableTime.availableStartTime` | 0..1 | OK | `080000`→`08:00:00`. Saknas starttid gäller tillgängligheten från dagens början. |
-| `hoursOfService.time.end` | 0..1 | `availableTime.availableEndTime` | 0..1 | OK | Saknas sluttid gäller tillgängligheten till dagens slut. |
-| `hoursOfService.datePeriod` | 0..1 | `availableTime.extension[period].valuePeriod` | 0..1 | OK | Extensionen[Period för tillgänglig tid](StructureDefinition-available-time-period.md). Datumprecision. |
-| `hoursOfService.month` | – | – | – | OK | Utgår ur tjänstekontraktet. |
+| `telecom.period` | 0..1 | `availableTime` | 0..* | Avvikelse | FHIR tillåter flera`availableTime`per kontaktväg, till exempel ordinarie tider kombinerade med sommartider. Tjänstekontraktet kan bara uttrycka en. |
+| `period.weekDay` | 0..7 | `availableTime.daysOfWeek` | 0..* | OK | `Monday`→`mon`,`Tuesday`→`tue`osv. Saknas veckodag gäller tiderna alla dagar. |
+| `period.time.start` | 0..1 | `availableTime.availableStartTime` | 0..1 | OK | `080000`→`08:00:00`. Saknas starttid gäller tillgängligheten från dagens början. |
+| `period.time.end` | 0..1 | `availableTime.availableEndTime` | 0..1 | OK | Saknas sluttid gäller tillgängligheten till dagens slut. |
+| `period.datePeriod` | 0..1 | `availableTime.extension[period].valuePeriod` | 0..1 | OK | Extensionen[Period för tillgänglig tid](StructureDefinition-available-time-period.md). Datumprecision. |
 
 **Tolkningsregler**
 
@@ -120,6 +112,8 @@ Kontaktvägar kan anges för den fasta kontakten, teamet och organisationerna. A
 * Om kontaktvägen alltid är tillgänglig utelämnas extensionen.
 * Tider med angiven period har företräde framför tider utan period under den perioden.
 * Tider med angivna perioder får inte överlappa varandra.
+
+De två sista reglerna gäller bara när det finns flera `availableTime`, vilket inte kan uttryckas i tjänstekontraktet.
 
 Se exemplet [Fast kontakt med typ i klartext](CareTeam-ExampleCareManagerAnnanFastKontakt.md) för ordinarie tider kombinerade med sommartider.
 

@@ -28,6 +28,7 @@
 
 
     <script type="text/javascript" src="fhir-table-scripts.js"> </script>
+    <script type="text/javascript" src="fhir-publisher-scripts.js"> </script>
     <script type="text/javascript" src="assets/js/direction-management.js"> </script>
 
     <!-- HTML5 shim and Respond.js IE8 support of HTML5 elements and media queries -->
@@ -43,7 +44,7 @@
     <link rel="fhir-logo" href="assets/ico/icon-fhir-57.png"/>
     <link rel="shortcut icon" href="assets/ico/favicon.png"/>
   </head>
-  <body onload="document.body.style.opacity='1'">
+  <body>
 
 	  <script type="text/javascript" src="assets/js/prism.js"></script>
 	  <script type="text/javascript" src="assets/js/prism-fhirpath.js"></script>
@@ -180,23 +181,8 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
 
 <div data-fhir="generated">
   <p>Denna sida innehåller en lista över de FHIR-artefakter som definieras som en del av denna implementationsguide.</p>
-  <xsl:if test="$globals='Y'">
-    <a name="globals">
-      <xsl:value-of select="' '"/>
-    </a>
-    <h3>Globala profiler</h3>
-    
-    <p><i>There are no Global profiles defined</i></p>
-<!--$$4$$-->
-  </xsl:if>
-  <xsl:if test="$termparams='Y'">
-    <a name="termparams">
-      <xsl:value-of select="' '"/>
-    </a>
-    <h3>Terminologiparametrar</h3>
-    
-    
-  </xsl:if>
+  
+  
 
   <a name="table"> </a>
   <h3>Tabell över artefakter</h3>
@@ -256,8 +242,8 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
           IG © 2024+ <a style="color:var(--footer-hyperlink-text-color)" href="https://www.inera.se">Inera AB</a>.  
           Paket inera.fhir.careteam#0.9 baserat på <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R5/">FHIR 5.0.0</a>.
           Genererad 
-  <span title="2026-11-19 08:39:00 +0000">
-    2026-11-19
+  <span title="2026-12-10 14:43:00 +0000">
+    2026-12-10
   </span>
 
           <br/>

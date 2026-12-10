@@ -28,6 +28,7 @@
 
 
     <script type="text/javascript" src="fhir-table-scripts.js"> </script>
+    <script type="text/javascript" src="fhir-publisher-scripts.js"> </script>
     <script type="text/javascript" src="assets/js/direction-management.js"> </script>
 
     <!-- HTML5 shim and Respond.js IE8 support of HTML5 elements and media queries -->
@@ -43,7 +44,7 @@
     <link rel="fhir-logo" href="assets/ico/icon-fhir-57.png"/>
     <link rel="shortcut icon" href="assets/ico/favicon.png"/>
   </head>
-  <body onload="document.body.style.opacity='1'">
+  <body>
 
 	  <script type="text/javascript" src="assets/js/prism.js"></script>
 	  <script type="text/javascript" src="assets/js/prism-fhirpath.js"></script>
@@ -182,7 +183,7 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
       <td style="text-align: right;border-left-style: hidden" title="Aktivera detta för att se ändringar sedan den senaste officiella versionen">
         <span id="toggle-change-display"><label style="margin:0;font-weight:normal" for="showChanges">Markera textändringar?</label>
   
-        <input style="margin:0" type="checkbox" id="showChanges" onchange="toggleChanges()"/>
+        <input style="margin:0" type="checkbox" id="showChanges" data-fhir-action="toggle-changes"/>
   
       </span>
       </td>
@@ -202,7 +203,7 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
           
 
             per 
-2026-11-19
+2026-12-10
 
           
         
@@ -283,9 +284,9 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
 <p>Implementationsguiden använder följande kodverk:</p>
 
 <ul>
-  <li><strong>Typ av fast kontakt</strong>, som förvaltas av Inera och finns i <a href="https://www.inera.se/tjanster/alla-tjanster-a-o/terminologitjanst-for-nationell-e-halsa/">Ineras terminologitjänst</a>.</li>
+  <li><strong>Kv typ av fast kontakt</strong> (OID 1.2.752.129.5.1.69), som förvaltas av Inera och finns i <a href="https://www.inera.se/tjanster/alla-tjanster-a-o/terminologitjanst-for-nationell-e-halsa/">Ineras terminologitjänst</a>.</li>
   <li><strong>Typ av CareTeam</strong>, som definieras i denna implementationsguide och skiljer en fast kontakt från ett team.</li>
-  <li><strong>KV Befattning</strong> (OID 1.2.752.129.2.2.1.4), som förvaltas inom HSA.</li>
+  <li><strong>Kv Befattning</strong> (OID 1.2.752.129.2.2.1.4), som förvaltas inom HSA.</li>
 </ul>
 
 <p>Övriga kodverk kommer från FHIR-standarden.</p>
@@ -335,8 +336,8 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
           IG © 2024+ <a style="color:var(--footer-hyperlink-text-color)" href="https://www.inera.se">Inera AB</a>.  
           Paket inera.fhir.careteam#0.9 baserat på <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R5/">FHIR 5.0.0</a>.
           Genererad 
-  <span title="2026-11-19 08:39:00 +0000">
-    2026-11-19
+  <span title="2026-12-10 14:43:00 +0000">
+    2026-12-10
   </span>
 
           <br/>

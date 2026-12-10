@@ -12,11 +12,11 @@ window.artifactsTableData = {
       "headingsNone":  "Inga"
     },
     "groupDescriptions": {
-      "-str-profile": "<p>Dessa definierar begränsningar på FHIR-resurser för system som följer denna implementationsguide.</p>\n"
-      ,"-str-extension": "<p>Dessa definierar begränsningar på FHIR-datatyper för system som följer denna implementationsguide.</p>\n"
-      ,"-term-valueset": "<p>Dessa definierar uppsättningar av koder som används av system som följer denna implementationsguide.</p>\n"
-      ,"-term-codesystem": "<p>Dessa definierar nya kodsystem som används av system som följer denna implementationsguide.</p>\n"
-      ,"-ex-example": "<p>Detta är exempelinstanser som visar hur data som produceras och konsumeras av system som följer denna implementationsguide kan se ut.</p>\n"
+      "-str-profile": "Dessa definierar begränsningar på FHIR-resurser för system som följer denna implementationsguide."
+      ,"-str-extension": "Dessa definierar begränsningar på FHIR-datatyper för system som följer denna implementationsguide."
+      ,"-term-valueset": "Dessa definierar uppsättningar av koder som används av system som följer denna implementationsguide."
+      ,"-term-codesystem": "Dessa definierar nya kodsystem som används av system som följer denna implementationsguide."
+      ,"-ex-example": "Detta är exempelinstanser som visar hur data som produceras och konsumeras av system som följer denna implementationsguide kan se ut."
     },
     "rows": [
       { "p":1, "gid":"-str-profile", "g":"Strukturer: Resursprofiler", "n":"Fast kontakt", "i":"riv-care-manager-careteam", "t":"StructureDefinition", "u":"StructureDefinition-riv-care-manager-careteam.html", "r":"StructureDefinition/riv-care-manager-careteam", "d":"<p>Profil som beskriver relationen Fast kontakt som kan finnas mellan en invånare och namngiven vård- och omsorgspersonal i svensk vård och omsorg. En fast kontakt är en namngiven vård- eller omsorgspersonal som tilldelats en samordnande roll för en vård- och/eller omsorgstagare i syfte att skapa trygghet och kontinuitet.</p>" },
